@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>バンド売り出しゲーム</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <section id="screen-title" class="screen active">
+    <div class="title-wrap">
+      <h1 class="logo">BAND<span>ROAD</span></h1>
+      <p class="sub">メンバーの一員として、バンドを売り出せ！</p>
+      <canvas id="cvTitle" class="stage-canvas" width="320" height="180"></canvas>
+      <div class="btn-col">
+        <button id="btnNew" class="btn primary big">新しく始める</button>
+        <button id="btnContinue" class="btn big">つづきから</button>
+        <button id="btnSound" class="btn small">サウンド: OFF</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="screen-create" class="screen">
+    <div class="panel wide">
+      <h2>バンド結成</h2>
+      <div class="create-grid">
+        <div class="col">
+          <label class="field">バンド名 <input id="inBand" maxlength="12" placeholder="例: ナイトレイン"></label>
+          <div class="field-title">ジャンル</div>
+          <div id="genreCards" class="cards"></div>
+          <div class="field-title">バンドの人数</div>
+          <div id="sizeBtns" class="seg"></div>
+        </div>
+        <div class="col">
+          <div class="field-title">あなた (メンバー)</div>
+          <div class="player-row">
+            <canvas id="cvCreate" width="96" height="96"></canvas>
+            <div class="player-form">
+              <label class="field">名前 <input id="inName" maxlength="12" placeholder="あなたの名前"></label>
+              <label class="field">パート <select id="inPart"></select></label>
+              <div class="field">髪型 <span id="hairBtns" class="seg"></span></div>
+              <div class="colors">
+                <label>髪 <input type="color" id="colHair"></label>
+                <label>肌 <input type="color" id="colSkin"></label>
+                <label>服 <input type="color" id="colOutfit"></label>
+              </div>
+            </div>
+          </div>
+          <div class="field-title">バンド編成 <button id="btnShuffleAll" class="btn tiny" type="button">全員おまかせ(ランダム)</button></div>
+          <div class="field-sub">プリセット</div>
+          <div id="presetBtns" class="presets"></div>
+          <canvas id="cvLineup" class="stage-canvas" width="320" height="180"></canvas>
+          <div id="lineupMsg" class="lineup-msg" aria-live="polite"></div>
+          <div id="mateCards" class="mates"></div>
+        </div>
+      </div>
+      <div class="btn-row">
+        <button id="btnBack" class="btn">戻る</button>
+        <button id="btnStart" class="btn primary big">バンド結成！</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="screen-main" class="screen">
+    <header class="topbar">
+      <div class="tb-name" id="hdName"></div>
+      <div class="tb-item" id="hdWeek"></div>
+      <div class="tb-item" id="hdVenue"></div>
+      <div class="tb-item money" id="hdMoney"></div>
+      <div class="tb-btns">
+        <button id="btnSave" class="btn tiny">保存</button>
+        <button id="btnSnd2" class="btn tiny">音: OFF</button>
+        <button id="btnQuit" class="btn tiny">タイトルへ</button>
+      </div>
+    </header>
+    <div class="main-grid">
+      <div class="left">
+        <canvas id="cvMain" class="stage-canvas" width="320" height="180"></canvas>
+        <div id="milestones" class="milestones"></div>
+        <div class="panel"><h3>ログ</h3><ul id="logList" class="log"></ul></div>
+      </div>
+      <div class="right">
+        <div class="panel" id="statsPanel"></div>
+        <div class="panel"><h3>今週は何をする？</h3><div id="actions" class="actions"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="screen-end" class="screen">
+    <div class="panel wide end-panel">
+      <canvas id="cvEnd" class="stage-canvas" width="320" height="180"></canvas>
+      <h2 id="endTitle"></h2>
+      <p id="endText" class="end-text"></p>
+      <div id="endRank" class="rank"></div>
+      <table id="endTable" class="result-table"></table>
+      <div class="btn-row">
+        <button id="btnAgain" class="btn primary big">もう一度遊ぶ</button>
+        <button id="btnToTitle" class="btn">タイトルへ</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="screen-live" class="screen">
+    <div class="panel wide live-panel">
+      <div id="livePre"></div>
+      <div id="livePlay" hidden></div>
+      <div id="liveResult" hidden></div>
+    </div>
+  </section>
+
+  <div id="modalRoot"></div>
+  <div id="toast"></div>
+</div>
+<noscript>JavaScriptを有効にしてください。</noscript>
+<script src="js/rng.js"></script>
+<script src="js/data.js"></script>
+<script src="js/songs.js"></script>
+<script src="js/rhythm.js"></script>
+<script src="js/events.js"></script>
+<script src="js/logic.js"></script>
+<script src="js/save.js"></script>
+<script src="js/render.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/livegame.js"></script>
+<script src="js/ui.js"></script>
+</body>
+</html>
